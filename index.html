@@ -5,12 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#0f172a">
   <title>نظام إدارة المخازن الذكي</title>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
       --primary: #0f172a;
       --accent: #2563eb;
-      --accent-hover: #1d4ed8;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #1e293b;
@@ -20,30 +18,19 @@
       --warning: #d97706;
       --border: #e2e8f0;
     }
-    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; -webkit-tap-highlight-color: transparent; }
     body { margin: 0; background-color: var(--bg); color: var(--text); padding-bottom: 85px; }
     header {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: white;
-      padding: 18px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      color: white; padding: 18px 16px; position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15); display: flex; justify-content: space-between; align-items: center;
     }
-    header h1 { margin: 0; font-size: 1.25rem; font-weight: 800; letter-spacing: 0.3px; }
+    header h1 { margin: 0; font-size: 1.25rem; font-weight: 800; }
     header span { font-size: 0.78rem; background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 20px; }
     .container { padding: 14px; max-width: 600px; margin: 0 auto; }
     .card {
-      background: var(--card);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-      border: 1px solid var(--border);
+      background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid var(--border);
     }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -56,13 +43,13 @@
     .btn-danger { background: var(--danger); color: white; }
     .btn-warning { background: var(--warning); color: white; }
     .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
-    .btn-sm { padding: 8px 12px; font-size: 0.85rem; border-radius: 10px; }
-    input, select, textarea {
+    .btn-sm { padding: 9px 12px; font-size: 0.85rem; border-radius: 10px; }
+    input, textarea {
       width: 100%; padding: 12px 14px; border: 1.5px solid var(--border);
       border-radius: 12px; font-size: 1rem; margin-top: 6px; margin-bottom: 14px;
       background: #f8fafc; color: var(--text); outline: none;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); background: #fff; }
+    input:focus, textarea:focus { border-color: var(--accent); background: #fff; }
     label { font-weight: 700; font-size: 0.9rem; color: var(--text); }
     .hidden { display: none !important; }
     .item-card { display: flex; justify-content: space-between; align-items: center; }
@@ -79,23 +66,30 @@
     .nav-item.active { color: var(--accent); }
     .table-wrap { overflow-x: auto; margin-top: 10px; }
     table { width: 100%; border-collapse: collapse; font-size: 0.85rem; text-align: right; }
-    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); }
     th { background: #f8fafc; color: var(--muted); font-weight: 700; }
     .tag-out { color: var(--danger); font-weight: 700; }
     .tag-in { color: var(--success); font-weight: 700; }
     .tag-ret { color: var(--warning); font-weight: 700; }
+
+    /* تنسيق الطباعة وتصدير PDF الرسمي */
+    @media print {
+      body * { visibility: hidden; }
+      #print-area, #print-area * { visibility: visible; }
+      #print-area { position: absolute; left: 0; top: 0; width: 100%; background: white; padding: 20px; }
+      .no-print { display: none !important; }
+    }
   </style>
 </head>
 <body>
-
-<header>
+<header class="no-print">
   <h1>📦 مخزني الذكي</h1>
   <span>يعمل بدون نت ✓</span>
 </header>
 
 <div class="container">
   <!-- الشاشة الرئيسية: قائمة الأصناف -->
-  <div id="view-home">
+  <div id="view-home" class="no-print">
     <div style="display:flex; gap:8px; margin-bottom:14px;">
       <input type="text" id="search-input" placeholder="🔍 ابحث عن صنف..." style="margin:0;" oninput="renderItems()">
       <button class="btn btn-primary" style="width:auto; white-space:nowrap;" onclick="showView('view-add-item')">+ صنف</button>
@@ -104,7 +98,7 @@
   </div>
 
   <!-- شاشة إضافة صنف جديد -->
-  <div id="view-add-item" class="hidden">
+  <div id="view-add-item" class="hidden no-print">
     <div class="card">
       <h2 style="margin-top:0;">إضافة صنف غذائي جديد</h2>
       <label>اسم الصنف (مثال: بسكويت نخالة)</label>
@@ -119,21 +113,18 @@
       </div>
     </div>
   </div>
+
   <!-- شاشة تسجيل حركة (صرف / وارد / مرتجع) -->
-  <div id="view-move" class="hidden">
+  <div id="view-move" class="hidden no-print">
     <div class="card">
       <h2 id="move-title" style="margin-top:0;">تسجيل حركة</h2>
       <p id="move-item-info" style="color:var(--muted); font-weight:700; margin-top:-8px;"></p>
-      
       <label id="lbl-party">اسم الزبون / الجهة</label>
       <input type="text" id="move-party" placeholder="اكتب اسم الزبون">
-      
       <label>الكمية</label>
       <input type="number" id="move-qty" placeholder="أدخل الكمية" min="1">
-      
       <label>ملاحظة (رقم فاتورة واتساب، توجيه الإدارة...)</label>
       <textarea id="move-note" rows="2" placeholder="مثال: صرف بموجب فاتورة واتساب رقم 45"></textarea>
-      
       <div style="display:flex; gap:8px;">
         <button class="btn btn-primary" onclick="saveMovement()">تأكيد وحفظ الحركة</button>
         <button class="btn btn-outline" onclick="showView('view-home')">إلغاء</button>
@@ -141,28 +132,41 @@
     </div>
   </div>
 
-  <!-- شاشة كشف حركة صنف محدد وتصديره للواتساب -->
+  <!-- شاشة كشف حركة صنف محدد وتصدير PDF -->
   <div id="view-item-detail" class="hidden">
-    <div class="card">
+    <div class="card no-print">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <h2 id="detail-item-name" style="margin:0;">اسم الصنف</h2>
         <span id="detail-item-qty" class="item-badge">0</span>
       </div>
       <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:14px;">
-        <button class="btn btn-success btn-sm" onclick="exportItemCSV()">📊 إرسال كشف الجدول (Excel)</button>
+        <button class="btn btn-danger btn-sm" onclick="exportItemPDF()">📄 حفظ وإرسال كـ PDF</button>
         <button class="btn btn-outline btn-sm" onclick="showView('view-home')">⬅️ رجوع للأصناف</button>
       </div>
     </div>
-    <div class="card">
-      <h3 style="margin-top:0; font-size:1rem;">سجل حركات هذا الصنف</h3>
+
+    <!-- منطقة التقرير الرسمي الجاهز للـ PDF -->
+    <div class="card" id="print-area">
+      <div style="border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <h2 style="margin:0; font-size:1.15rem; color:#0f172a;">كشف حركة صنف بالمخزن</h2>
+          <p id="report-item-title" style="margin:4px 0 0 0; font-weight:700; color:#2563eb;"></p>
+        </div>
+        <div style="text-align:left; font-size:0.8rem; color:#64748b;">
+          <div id="report-date"></div>
+          <div id="report-balance" style="font-weight:800; color:#0f172a; margin-top:4px;"></div>
+        </div>
+      </div>
+
       <div class="table-wrap">
-        <table>
+        <table border="1" style="border-color:#cbd5e1;">
           <thead>
-            <tr>
+            <tr style="background:#f1f5f9;">
               <th>التاريخ</th>
               <th>الحركة</th>
               <th>الكمية</th>
-              <th>الزبون</th>
+              <th>الزبون / الجهة</th>
+              <th>الرصيد</th>
               <th>ملاحظة</th>
             </tr>
           </thead>
@@ -173,7 +177,7 @@
   </div>
 </div>
 
-<nav class="nav-bar">
+<nav class="nav-bar no-print">
   <button class="nav-item active" onclick="showView('view-home')"><span>📦</span>المخزون</button>
   <button class="nav-item" onclick="exportAllBackup()"><span>💾</span>نسخة احتياطية</button>
 </nav>
@@ -199,7 +203,7 @@
 
   function saveNewItem() {
     const name = document.getElementById('new-item-name').value.trim();
-    const unit = document.getElementById('new-item-unit').value.trim() || 'وحدة';
+    const unit = document.getElementById('new-item-unit').value.trim() || 'كرتون';
     const qty = parseFloat(document.getElementById('new-item-qty').value) || 0;
     if (!name) return alert('الرجاء إدخال اسم الصنف');
 
@@ -228,7 +232,7 @@
           <div class="item-card" onclick="openItemDetail('${item.id}')" style="cursor:pointer;">
             <div class="item-info">
               <h3>${item.name}</h3>
-              <small style="color:var(--muted);">اضغط لعرض السجل وتصدير الجدول</small>
+              <small style="color:var(--muted);">اضغط لعرض الكشف وتصدير PDF</small>
             </div>
             <span class="item-badge ${isLow ? 'low' : ''}">${item.qty} ${item.unit}</span>
           </div>
@@ -296,13 +300,16 @@
     const item = items.find(i => i.id === itemId);
     document.getElementById('detail-item-name').innerText = item.name;
     document.getElementById('detail-item-qty').innerText = `${item.qty} ${item.unit}`;
+    document.getElementById('report-item-title').innerText = `الصنف: ${item.name}`;
+    document.getElementById('report-date').innerText = `تاريخ التقرير: ${new Date().toLocaleDateString('ar-EG')}`;
+    document.getElementById('report-balance').innerText = `الرصيد المتبقي: ${item.qty} ${item.unit}`;
 
     const tbody = document.getElementById('detail-tbody');
     tbody.innerHTML = '';
     const itemMoves = moves.filter(m => m.itemId === itemId);
 
     if (itemMoves.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد حركات مسجلة لهذا الصنف</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--muted);">لا توجد حركات مسجلة لهذا الصنف</td></tr>';
     } else {
       const typeLabels = { out: '<span class="tag-out">صرف</span>', in: '<span class="tag-in">وارد</span>', ret: '<span class="tag-ret">مرتجع</span>' };
       itemMoves.forEach(m => {
@@ -312,6 +319,7 @@
             <td>${typeLabels[m.type]}</td>
             <td><strong>${m.qty}</strong></td>
             <td>${m.party}</td>
+            <td><strong>${m.balanceAfter}</strong></td>
             <td>${m.note || '-'}</td>
           </tr>
         `;
@@ -320,28 +328,12 @@
     showView('view-item-detail');
   }
 
-  function exportItemCSV() {
+  function exportItemPDF() {
     const item = items.find(i => i.id === currentItemId);
-    const itemMoves = moves.filter(m => m.itemId === currentItemId);
-    if (itemMoves.length === 0) return alert('لا توجد حركات لتصديرها لهذا الصنف');
-
-    const typeText = { out: 'صرف', in: 'وارد', ret: 'مرتجع' };
-    let csv = '\uFEFFالتاريخ,الصنف,نوع الحركة,الكمية,اسم الزبون/الجهة,الرصيد بعد الحركة,ملاحظات\n';
-    itemMoves.forEach(m => {
-      csv += `"${m.date}","${item.name}","${typeText[m.type]}","${m.qty}","${m.party}","${m.balanceAfter}","${m.note || ''}"\n`;
-    });
-
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const file = new File([blob], `كشف_${item.name}.csv`, { type: 'text/csv' });
-
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      navigator.share({ files: [file], title: `كشف حركة ${item.name}` });
-    } else {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `كشف_${item.name}.csv`;
-      a.click();
-    }
+    const oldTitle = document.title;
+    document.title = `كشف_حركة_${item.name}`;
+    window.print();
+    document.title = oldTitle;
   }
 
   function exportAllBackup() {
